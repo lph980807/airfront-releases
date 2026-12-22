@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07121d">
+<title>空戰前線 AIR FRONT｜免費公測｜Windows 空戰遊戲</title>
+<meta name="description" content="從航母甲板起飛，穿越河谷與峽灣。探索空戰前線的四張地圖、全螢幕觀看，查看 Windows 公測資訊。">
+<link rel="icon" href="media/eagle.ico">
+<link rel="stylesheet" href="main.css">
+<script defer src="main.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 15v6h18v-6"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+</defs></svg>
+<header><nav class="wrap"><a class="brand" href="#top" aria-label="空戰前線首頁"><img src="media/eagle.ico" alt="">AIR FRONT</a>
+<div class="links"><a href="#game">遊戲介紹</a><a href="#maps">作戰地圖</a><a href="#hangar">戰機機庫</a><a href="#requirements">系統需求</a><a href="#contact">聯絡我</a></div>
+<a href="#download" class="navdl"><svg><use href="#arr"/></svg>公測資訊</a>
+<button class="menu" aria-label="切換選單" aria-expanded="false"><span></span><span></span></button>
+</nav></header>
+<main>
+<section class="hero" aria-label="空戰前線">
+<div class="sky"><video id="trailer" autoplay loop playsinline preload="auto" poster="media/flight-16.12.jpg" src="media/airfront.mp4" aria-label="空戰前線官方宣傳片"></video></div>
+<div class="wrap stage">
+<div class="intro">
+<div class="tag">AIR FRONT <i></i> WINDOWS PC</div>
+<h1>空戰前線</h1>
+<p>從航母甲板升空，穿越峽灣與城市天際線。<br>與 AI 僚機並肩，投入 5 對 5 的海空交戰。</p>
+<div class="actions"><a class="button" href="#download"><svg><use href="#arr"/></svg>查看公測資訊</a>
+<button class="play"><span>▶</span>全螢幕觀看</button></div>
+</div>
+<div class="foot"><a href="#game" class="scroll"><span>↓</span>探索遊戲</a>
+<div class="controls"><button id="pause" aria-label="暫停宣傳片">Ⅱ　暫停</button><button id="sound">靜音</button></div></div></div></section>
+<section id="game" class="wrap part">
+<div class="tag">01 <i></i> GAME OVERVIEW</div>
+<h2>從第一次起飛，到編隊出擊</h2>
+<div class="brief">
+<article><div class="glyph">✈</div><h3>四款戰機</h3><p>在機庫選擇 F-16C、F-22A、F/A-18E 或 F-35。切換座艙與外部視角，掌握敵機相對位置。</p></article>
+<article><div class="glyph">◎</div><h3>海空聯合作戰</h3><p>帶著四架 AI 友機迎擊敵方編隊，用機砲纏鬥、鎖定飛彈，或壓低高度攻擊艦艇與地面防空設施。</p></article>
+<article><div class="glyph">⌁</div><h3>自由飛行與教學</h3><p>跟著教官完成彈射起飛、控速與射擊。想先熟悉地形，也能在自由飛行中沿河穿城，尋找進場路線。</p></article>
+</div></section>
+<section id="maps" class="wrap part"><div class="tag">02 <i></i> THEATERS</div><h2>作戰地圖</h2><p>選擇戰區，放大查看空中全景。</p>
+<div class="maps">
+<button data-map="9"><img loading="lazy" src="media/terrain9.png" alt=""><span><small>01 / VALLEY</small>河谷山脈</span></button>
+<button data-map="10"><img loading="lazy" src="media/fjord.png" alt=""><span><small>02 / FJORDS</small>冰蝕峽灣</span></button>
+<button data-map="7"><img loading="lazy" src="media/islands.png" alt=""><span><small>03 / KERAMA</small>港灣群島</span></button>
+<button data-map="11"><img loading="lazy" src="media/terrain11.png" alt=""><span><small>04 / ROTTERDAM</small>鹿特丹</span></button>
+</div></section>
+<section class="wrap part" id="hangar">
+<div class="tag">03 <i></i> AIRCRAFT</div><h2>戰機機庫</h2>
+<div class="rack"><div class="airframe"><img id="plane" loading="lazy" src="media/plane0.png" alt="F-16C 機庫側視圖"><div aria-live="polite"><small>01 / 04</small><h3>F-16C</h3></div></div>
+<div class="selects" role="group" aria-label="選擇機型"><button aria-pressed="true">F-16C</button><button aria-pressed="false">F-22A</button><button aria-pressed="false">F/A-18E</button><button aria-pressed="false">F-35</button></div></div>
+</section>
+<section id="requirements" class="wrap part" aria-labelledby="spec-title">
+<div class="tag">04 <i></i> SYSTEM REQUIREMENTS</div>
+<h2 id="spec-title">系統需求</h2>
+<p class="spec-note">v8.0.0 公測版預估配備，實際表現會因地圖、交戰規模與筆電散熱而異。記憶體不足時，鹿特丹可能會返回選圖畫面。</p>
+<div class="spec-grid">
+<article>
+<h3>最低需求<span>720p</span></h3>
+<dl>
+<dt>處理器</dt><dd>Intel Core i5-8400<br>或 AMD Ryzen 5 2600</dd>
+<dt>顯示卡</dt><dd>GeForce GTX 1650 4 GB<br>或 Radeon RX 570 4 GB</dd>
+<dt>記憶體</dt><dd>8 GB</dd>
+</dl>
+</article>
+<article>
+<h3>建議需求<span>1080p</span></h3>
+<dl>
+<dt>處理器</dt><dd>Intel Core i5-12400F<br>或 AMD Ryzen 5 5600</dd>
+<dt>顯示卡</dt><dd>GeForce RTX 2060 6 GB<br>或 Radeon RX 6600 8 GB</dd>
+<dt>記憶體</dt><dd>16 GB</dd>
+</dl>
+</article>
+</div>
+<ul class="spec-common" aria-label="兩種配備的共通需求"><li>Windows 10 或 11（64 位元）</li><li>DirectX 11</li><li>SSD 預留 20 GB 可用空間</li></ul>
+</section>
+<section id="download"><div class="wrap part">
+<div class="tag">05 <i></i> OPEN BETA</div>
+<div class="release"><div><h2>空戰前線　v8.0.0</h2><p>Windows 10 / 11　・　64 位元</p></div>
+<span class="beta-state"><i></i>公測準備中</span></div>
+<p>免費公測將在這裡開放下載。遊戲約 8.08 GB，建議先在 SSD 預留 20 GB 空間。</p>
+<p>開放後，只需下載一次啟動器。首次開啟會自動安裝遊戲，之後可離線遊玩。</p>
+</div></section>
+<section id="contact" class="wrap part"><div class="tag">06 <i></i> CONTACT</div>
+<div class="release"><div><h2>聯絡我</h2><p>歡迎分享飛行心得、建議或問題。回報異常時，請附上地圖、機型和發生步驟。</p><p class="address">lph.980807@gmail.com</p></div><a id="mail" class="outline" href="mailto:lph.980807@gmail.com?subject=空戰前線%20v8.0.0%20玩家回饋">開啟郵件程式 <svg><use href="#arr"/></svg></a></div>
+</section></main>
+<footer><div class="wrap"><span>© AIR FRONT　空戰前線</span><a href="#top">回到頂端 ↑</a></div></footer>
+
+<dialog id="area" aria-labelledby="areaTitle"><button aria-label="關閉"><svg><use href="#close"/></svg></button><img alt="戰區空中全景"><article><h3 id="areaTitle"></h3><p></p></article></dialog>
+</body></html>
