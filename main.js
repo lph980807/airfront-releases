@@ -90,14 +90,98 @@ document.querySelectorAll('dialog').forEach(box => {
   box.querySelector('button[aria-label]').onclick = () => box.close();
   box.onclick = event => { if (event.target === box) box.close(); };
 });
-const planes=[...document.querySelectorAll('.selects button')];
-planes.forEach((btn,i)=>btn.onclick=()=>{
-  planes.forEach(b=>b.setAttribute('aria-pressed', String(b===btn)));
-  find('#plane').src='media/plane'+i+'.png';
-  find('#plane').alt=btn.textContent+' 機庫側視圖';
-  find('.airframe small').textContent='0'+(i+1)+' / 04';
-  find('.airframe h3').textContent=btn.textContent;
+const planes = [...document.querySelectorAll('.selects button')];
+const frame = find('.airframe');
+const loadStatus = find('#plane-status');
+const retry = find('#plane-retry');
+const images = [find('#plane')];
+let selected = 0;
+let request = 0;
+
+function aircraftImage(index, retrying = false) {
+  if (!images[index]) {
+    const image = new Image();
+    image.alt = planes[index].textContent + ' 機庫側視圖';
+    image.src = 'media/plane' + index + '.png' + (retrying ? '?retry=' + request : '');
+    images[index] = image;
+  }
+  return images[index];
+}
+
+async function selectPlane(index, retrying = false) {
+  const ticket = ++request;
+  selected = index;
+  planes.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  const image = aircraftImage(index, retrying);
+  image.loading = 'eager';
+  frame.classList.add('pending');
+  retry.hidden = true;
+  loadStatus.textContent = '正在載入 ' + planes[index].textContent + '…';
+  const slow = setTimeout(() => {
+    if (ticket !== request) return;
+    loadStatus.textContent = planes[index].textContent + ' 載入較久，可繼續等待或重試';
+    retry.hidden = false;
+  }, 12000);
+  try {
+    await image.decode();
+  } catch {
+    if (ticket !== request) return;
+    images[index] = null;
+    loadStatus.textContent = planes[index].textContent + ' 圖片載入失敗';
+    retry.hidden = false;
+    return;
+  } finally {
+    clearTimeout(slow);
+  }
+  // A slower, earlier selection must never replace the latest one.
+  if (ticket !== request) return;
+  const current = find('#plane');
+  if (current !== image) {
+    current.removeAttribute('id');
+    image.id = 'plane';
+    current.replaceWith(image);
+  }
+  find('.airframe small').textContent = '0' + (index + 1) + ' / 04';
+  find('.airframe h3').textContent = planes[index].textContent;
+  retry.hidden = true;
+  loadStatus.textContent = '';
+  frame.classList.remove('pending');
+}
+
+planes.forEach((button, index) => {
+  button.onclick = () => selectPlane(index);
 });
+retry.onclick = () => {
+  images[selected] = null;
+  selectPlane(selected, true);
+};
+const hangar = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  hangar.disconnect();
+  if (!request) selectPlane(0);
+  if (!navigator.connection?.saveData) planes.forEach((_, i) => aircraftImage(i));
+}, {rootMargin: '450px'});
+hangar.observe(frame);
+
+const address = find('.address');
+const mailStatus = find('#mail-status');
+find('#mail').onclick = () => {
+  mailStatus.textContent = '若沒有跳出郵件視窗，請改用 Gmail 或複製信箱。';
+};
+find('#copy-mail').hidden = false;
+find('#copy-mail').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(address.textContent);
+    mailStatus.textContent = '已複製信箱，請貼到收件人欄位。';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(address);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    mailStatus.textContent = '已選取信箱，請長按或按 Ctrl+C 複製。';
+  }
+};
 
 function usePoster() {
   find('.controls').hidden=true;

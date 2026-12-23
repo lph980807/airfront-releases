@@ -73,3 +73,18 @@ nav{gap:3vw}.links{gap:2.6vw}
 .beta-state i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px #ffd06419}
 #download .release{margin-bottom:24px}
 @media(max-width:720px){#download .release{align-items:flex-start;gap:18px}.beta-state{margin-left:5px;font-size:16px}}
+
+.airframe.pending img,.airframe.pending div{visibility:hidden}
+.plane-message{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:#fff}
+.airframe:not(.pending) .plane-message{display:none}
+#plane-retry[hidden]{display:none}
+#plane-retry{padding:8px 20px}
+#contact .release{align-items:flex-start}
+.mail-actions{display:grid;gap:10px;flex:none;min-width:216px}
+.mail-actions a{justify-content:center}
+.mail-actions .button{padding:14px 24px}
+.mail-actions #mail{text-align:center;font-size:15px;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+#mail-status{font-size:15px;color:var(--gold);margin-top:8px}
+#mail-status:empty{display:none}
+@media(max-width:720px){.mail-actions{width:100%;min-width:0}.address{overflow-wrap:anywhere}}
+#copy-mail[hidden]{display:none}

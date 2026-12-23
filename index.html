@@ -7,8 +7,8 @@
 <title>空戰前線 AIR FRONT｜免費公測｜Windows 空戰遊戲</title>
 <meta name="description" content="從航母甲板起飛，穿越河谷與峽灣。探索空戰前線的四張地圖、全螢幕觀看，免費下載 Windows 公測版。">
 <link rel="icon" href="media/eagle.ico">
-<link rel="stylesheet" href="main.css">
-<script defer src="main.js"></script>
+<link rel="stylesheet" href="main.css?v=20261224">
+<script defer src="main.js?v=20261224"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
@@ -51,7 +51,8 @@
 </div></section>
 <section class="wrap part" id="hangar">
 <div class="tag">03 <i></i> AIRCRAFT</div><h2>戰機機庫</h2>
-<div class="rack"><div class="airframe"><img id="plane" loading="lazy" src="media/plane0.png" alt="F-16C 機庫側視圖"><div aria-live="polite"><small>01 / 04</small><h3>F-16C</h3></div></div>
+<div class="rack"><div class="airframe"><img id="plane" loading="lazy" src="media/plane0.png" alt="F-16C 機庫側視圖"><div aria-live="polite"><small>01 / 04</small><h3>F-16C</h3></div>
+<span class="plane-message"><span id="plane-status" role="status"></span><button class="outline" id="plane-retry" hidden>重新載入</button></span></div>
 <div class="selects" role="group" aria-label="選擇機型"><button aria-pressed="true">F-16C</button><button aria-pressed="false">F-22A</button><button aria-pressed="false">F/A-18E</button><button aria-pressed="false">F-35</button></div></div>
 </section>
 <section id="requirements" class="wrap part" aria-labelledby="spec-title">
@@ -89,7 +90,13 @@
 <p>啟動器 SHA-256<br><code>cb61971b70607d2ef2e5b5bed9804c90dd472347da79d1d5c38a472f5a8427ed</code></p></details>
 </div></section>
 <section id="contact" class="wrap part"><div class="tag">06 <i></i> CONTACT</div>
-<div class="release"><div><h2>聯絡我</h2><p>歡迎分享飛行心得、建議或問題。回報異常時，請附上地圖、機型和發生步驟。</p><p class="address">lph.980807@gmail.com</p></div><a id="mail" class="outline" href="mailto:lph.980807@gmail.com?subject=空戰前線%20v8.0.0%20玩家回饋">開啟郵件程式 <svg><use href="#arr"/></svg></a></div>
+<div class="release"><div><h2>聯絡我</h2><p>歡迎分享飛行心得、建議或問題。回報異常時，請附上地圖、機型和發生步驟。</p><p class="address">lph.980807@gmail.com</p>
+<p id="mail-status" role="status"></p></div>
+<div class="mail-actions">
+<a id="gmail" class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lph.980807@gmail.com&amp;su=%E7%A9%BA%E6%88%B0%E5%89%8D%E7%B7%9A%20v8.0.0%20%E7%8E%A9%E5%AE%B6%E5%9B%9E%E9%A5%8B" target="_blank" rel="noopener noreferrer">用 Gmail 寫信 <svg aria-hidden="true"><use href="#arr"/></svg></a>
+<button id="copy-mail" class="outline" hidden>複製信箱</button>
+<a id="mail" href="mailto:lph.980807@gmail.com?subject=%E7%A9%BA%E6%88%B0%E5%89%8D%E7%B7%9A%20v8.0.0%20%E7%8E%A9%E5%AE%B6%E5%9B%9E%E9%A5%8B">開啟預設郵件程式</a>
+</div></div>
 </section></main>
 <footer><div class="wrap"><span>© AIR FRONT　空戰前線</span><a href="#top">回到頂端 ↑</a></div></footer>
 
